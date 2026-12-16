@@ -28,7 +28,9 @@ LANGUAGES: dict[str, dict[str, str]] = {
     "pa": {"name": "Punjabi", "indictrans": "pan_Guru", "tesseract": "pan"},
 }
 
+_BACKEND_ROOT = Path(__file__).resolve().parents[2]
 _REPO_ROOT = Path(__file__).resolve().parents[3]
+_DATA_ROOT = _BACKEND_ROOT / "data" if (_BACKEND_ROOT / "data" / "sample").is_dir() else _REPO_ROOT / "data"
 _ON_VERCEL = bool(os.environ.get("VERCEL"))
 
 
@@ -48,8 +50,8 @@ class Settings(BaseSettings):
         "sqlite:////tmp/nyayasaar/nyayasaar.db" if _ON_VERCEL else "sqlite:///./var/nyayasaar.db"
     )
     data_dir: Path = Path("/tmp/nyayasaar") if _ON_VERCEL else Path("./var")  # uploads, vector files, reports
-    sample_dir: Path = _REPO_ROOT / "data" / "sample"
-    eval_dir: Path = _REPO_ROOT / "data" / "eval"
+    sample_dir: Path = _DATA_ROOT / "sample"
+    eval_dir: Path = _DATA_ROOT / "eval"
     auto_create_tables: bool = True
     enable_sample_loader: bool = True
 

@@ -1,0 +1,46 @@
+[SYNTHETIC SAMPLE FOR SOFTWARE TESTING - NOT A REAL JUDGMENT]
+
+IN THE SUPREME COURT OF INDIA
+CIVIL/CRIMINAL APPELLATE JURISDICTION
+CRIMINAL APPEAL NO. 9552 OF 2021
+
+Farah Khan ... Appellant(s)
+
+VERSUS
+
+M/s Sahyadri Constructions ... Respondent(s)
+
+Date of Judgment: 15 July, 2022
+CORAM: HON'BLE MR. JUSTICE K. S. NAIR
+
+JUDGMENT
+
+FACTS
+
+1. The complainant, M/s Sahyadri Constructions, a trading firm at Bengaluru, supplied goods and advanced Rs. 6,25,000 to the accused, Farah Khan, on 28th January, 2020.
+
+2. In discharge of the liability the accused issued cheque No. 897435 dated 27th February, 2020 for Rs. 6,25,000 drawn on Karnataka Bank. When presented on 12th April, 2020, the cheque was returned unpaid with the endorsement 'funds insufficient'.
+
+3. The complainant issued a statutory notice dated 2nd May, 2020 demanding payment within fifteen days. The accused did not pay, and the complainant filed a complaint under Section 138 of the Negotiable Instruments Act, 1881 before the Judicial Magistrate at Bengaluru. The trial court convicted the accused, who has filed this appeal.
+
+ISSUES
+
+4. Whether the ingredients of the offence under Section 138 of the Negotiable Instruments Act, 1881 are made out, and whether the accused has rebutted the presumption under Section 139?
+
+SUBMISSIONS
+
+5. Learned counsel for the appellant submitted that the cheque was given as security and that the statutory notice was not validly served. It was argued that no legally enforceable debt existed.
+
+6. Learned counsel for the respondent submitted that the signature on the cheque is admitted, that the notice was sent to the correct address, and that the presumption under Section 139 has not been rebutted.
+
+ANALYSIS
+
+7. The conviction is supported by the admitted signature and by the presumption under Section 139 of the Negotiable Instruments Act, 1881, as explained in Rangappa v. Sri Mohan, (2010) 11 SCC 441.
+
+8. However, the sentence of imprisonment is excessive having regard to the nature of the transaction, which is purely commercial, and the fact that the parties are willing to settle the matter.
+
+9. The ends of justice would be met by ordering compensation to the complainant under Section 357 of the Code of Criminal Procedure, 1973 instead of imprisonment.
+
+ORDER
+
+10. In the result, the appeal is partly allowed. The conviction is confirmed but the sentence of imprisonment is set aside. The accused shall pay compensation of Rs. 6,87,500 to the complainant within ninety days.

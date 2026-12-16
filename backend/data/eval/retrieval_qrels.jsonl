@@ -1,0 +1,9 @@
+{"qid": "q01", "query": "dishonour of cheque for insufficient funds and statutory notice", "relevant": ["cheque_01", "cheque_02", "cheque_03"]}
+{"qid": "q02", "query": "complaint under Section 138 of the Negotiable Instruments Act", "relevant": ["cheque_01", "cheque_02", "cheque_03"]}
+{"qid": "q03", "query": "anticipatory bail for accused who says he was falsely implicated", "relevant": ["bail_01", "bail_02", "bail_03"]}
+{"qid": "q04", "query": "bail refused because of risk of tampering with evidence and witnesses", "relevant": ["bail_01", "bail_02", "bail_03"]}
+{"qid": "q05", "query": "writ petition against termination of government employee without enquiry", "relevant": ["service_01", "service_02", "service_03"]}
+{"qid": "q06", "query": "denial of promotion seniority list service rules", "relevant": ["service_01", "service_02", "service_03"]}
+{"qid": "q07", "query": "landlord eviction of tenant for bona fide requirement of shop premises", "relevant": ["tenancy_01", "tenancy_02", "tenancy_03"]}
+{"qid": "q08", "query": "compensation for road accident injury claimant seeks enhancement multiplier", "relevant": ["motor_01", "motor_02", "motor_03"]}
+{"qid": "q09", "query": "Motor Vehicles Act appeal against Tribunal award future prospects", "relevant": ["motor_01", "motor_02", "motor_03"]}

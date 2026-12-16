@@ -12,10 +12,10 @@ export default function LibraryPage() {
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
 
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (preserveError = false) => {
     try {
       setItems((await listJudgments()).items);
-      setError(null);
+      if (!preserveError) setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not load the library");
     }
@@ -35,25 +35,31 @@ export default function LibraryPage() {
   async function upload(files: FileList | File[]) {
     setBusy(true);
     setError(null);
+    let failed = false;
     try {
       for (const f of Array.from(files)) await uploadJudgment(f);
     } catch (e) {
+      failed = true;
       setError(e instanceof Error ? e.message : "Upload failed");
     } finally {
       setBusy(false);
-      refresh();
+      refresh(failed);
     }
   }
 
   async function samples() {
     setBusy(true);
+    setError(null);
+    let failed = false;
     try {
-      await loadSamples();
+      const res = await loadSamples();
+      setItems(res.items);
     } catch (e) {
+      failed = true;
       setError(e instanceof Error ? e.message : "Could not load samples");
     } finally {
       setBusy(false);
-      refresh();
+      if (!failed) refresh(false);
     }
   }
 
