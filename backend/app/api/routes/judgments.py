@@ -43,9 +43,16 @@ def upload(background: BackgroundTasks, file: UploadFile = File(...), source_id:
         raise HTTPException(413, f"File is larger than {settings.max_upload_mb} MB")
     validate_upload(file.filename or "upload", data)
     judgment, created = register_upload(db, data, file.filename or "upload", source_id)
-    if judgment.status == "queued" and settings.ingest_mode == "inline":
-        background.add_task(process_judgment, judgment.id)
-    msg = "Uploaded. Processing started." if created else f"This file was uploaded before (status: {judgment.status})."
+    if judgment.status == "queued":
+        if settings.ingest_mode == "sync":
+            process_judgment(judgment.id)
+            db.refresh(judgment)
+        elif settings.ingest_mode == "inline":
+            background.add_task(process_judgment, judgment.id)
+    if judgment.status == "indexed":
+        msg = "Uploaded and indexed." if created else f"This file was uploaded before (status: {judgment.status})."
+    else:
+        msg = "Uploaded. Processing started." if created else f"This file was uploaded before (status: {judgment.status})."
     return UploadOut(judgment=judgment, created=created, message=msg)
 
 
@@ -64,8 +71,13 @@ def load_samples(background: BackgroundTasks, db: Session = Depends(get_db)):
         items.append(j)
         if j.status == "queued":
             to_process.append(j.id)
-    if to_process and settings.ingest_mode == "inline":
-        background.add_task(_process_many, to_process)
+    if to_process:
+        if settings.ingest_mode == "sync":
+            _process_many(to_process)
+            for j in items:
+                db.refresh(j)
+        elif settings.ingest_mode == "inline":
+            background.add_task(_process_many, to_process)
     return JudgmentList(items=items, total=len(items))
 
 

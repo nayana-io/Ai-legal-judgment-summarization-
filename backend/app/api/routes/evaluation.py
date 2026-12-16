@@ -7,6 +7,7 @@ from fastapi.responses import FileResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.db.models import EvalRun
 from app.db.session import get_db
 from app.schemas.api import EvalRunIn, EvalRunOut
@@ -29,7 +30,11 @@ def start(body: EvalRunIn, background: BackgroundTasks, db: Session = Depends(ge
     db.add(run)
     db.commit()
     db.refresh(run)
-    background.add_task(execute_run, run.id)
+    if get_settings().ingest_mode == "sync":
+        execute_run(run.id)
+        db.refresh(run)
+    else:
+        background.add_task(execute_run, run.id)
     return _out(run)
 
 

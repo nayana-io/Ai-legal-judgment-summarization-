@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 from functools import lru_cache
+import os
 from pathlib import Path
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DISCLAIMER = (
@@ -27,6 +29,7 @@ LANGUAGES: dict[str, dict[str, str]] = {
 }
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
+_ON_VERCEL = bool(os.environ.get("VERCEL"))
 
 
 class Settings(BaseSettings):
@@ -41,15 +44,17 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = 120  # per client IP for expensive POST endpoints; 0 disables
 
     # --- storage -----------------------------------------------------------------
-    database_url: str = "sqlite:///./var/nyayasaar.db"
-    data_dir: Path = Path("./var")  # uploads, vector files, reports
+    database_url: str = (
+        "sqlite:////tmp/nyayasaar/nyayasaar.db" if _ON_VERCEL else "sqlite:///./var/nyayasaar.db"
+    )
+    data_dir: Path = Path("/tmp/nyayasaar") if _ON_VERCEL else Path("./var")  # uploads, vector files, reports
     sample_dir: Path = _REPO_ROOT / "data" / "sample"
     eval_dir: Path = _REPO_ROOT / "data" / "eval"
     auto_create_tables: bool = True
     enable_sample_loader: bool = True
 
     # --- ingestion ---------------------------------------------------------------
-    ingest_mode: str = "inline"  # inline (BackgroundTasks) | worker (python -m app.worker)
+    ingest_mode: str = "sync" if _ON_VERCEL else "inline"  # inline (BackgroundTasks) | sync | worker (python -m app.worker)
     max_upload_mb: int = 50
     ocr_enabled: bool = True
     ocr_lang: str = "eng"  # e.g. "eng+hin" if the language packs are installed
@@ -90,6 +95,16 @@ class Settings(BaseSettings):
     bertscore_model: str = "distilbert-base-uncased"
     hallucination_nli_model: str = ""  # e.g. cross-encoder/nli-deberta-v3-base
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def _normalize_database_url(cls, value: str) -> str:
+        if isinstance(value, str):
+            if value.startswith("postgres://"):
+                return "postgresql+psycopg://" + value[len("postgres://") :]
+            if value.startswith("postgresql://"):
+                return "postgresql+psycopg://" + value[len("postgresql://") :]
+        return value
+
     # --- derived -------------------------------------------------------------------
     @property
     def max_upload_bytes(self) -> int:
@@ -117,7 +132,14 @@ class Settings(BaseSettings):
 
     @property
     def cors_list(self) -> list[str]:
-        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+        origins = [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+        for env_key in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+            host = os.environ.get(env_key, "").strip()
+            if host:
+                origin = host if host.startswith(("http://", "https://")) else f"https://{host}"
+                if origin not in origins:
+                    origins.append(origin)
+        return origins
 
 
 @lru_cache
