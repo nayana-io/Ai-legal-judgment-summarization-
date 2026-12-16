@@ -1,0 +1,16 @@
+# Optional ML stack: real semantic embeddings, NLI hallucination check,
+# ROUGE/BERTScore, FAISS, spaCy NER, IndicTrans2 translation, fine-tuning.
+# In Docker the CPU build of torch is installed first (see backend/Dockerfile).
+torch>=2.2
+transformers>=4.40
+sentence-transformers>=3.0
+sentencepiece
+accelerate>=0.30
+datasets>=2.19
+scikit-learn>=1.4
+spacy>=3.7
+rouge-score>=0.1.2
+bert-score>=0.3.13
+matplotlib>=3.8
+faiss-cpu>=1.8
+IndicTransToolkit

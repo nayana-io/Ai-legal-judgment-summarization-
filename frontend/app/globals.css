@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { background: #F3F5F8; color: #172033; }
+  body { font-family: "Segoe UI", "Helvetica Neue", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Telugu", system-ui, sans-serif; line-height: 1.55; }
+  :focus-visible { outline: 2px solid #243B8F; outline-offset: 2px; }
+  ::selection { background: #FFD66B; }
+}
+
+/* The only animation in the product: it tells you where the cited passage is after you click a citation. */
+@keyframes passage-flash {
+  0% { background-color: #FFB300; box-shadow: 0 0 0 4px rgba(255, 179, 0, 0.35); }
+  100% { background-color: #FFD66B; box-shadow: 0 0 0 0 rgba(255, 179, 0, 0); }
+}
+.passage-flash { animation: passage-flash 1.4s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .passage-flash { animation: none; }
+}

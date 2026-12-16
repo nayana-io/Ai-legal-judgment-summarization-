@@ -1,0 +1,14 @@
+# Core runtime (light). Heavy ML libraries live in requirements-ml.txt
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+pydantic-settings>=2.2
+sqlalchemy>=2.0
+alembic>=1.13
+python-multipart>=0.0.9
+httpx>=0.27
+numpy>=1.26
+pymupdf>=1.24
+pillow>=10.0
+pytesseract>=0.3.10
+psycopg[binary]>=3.1

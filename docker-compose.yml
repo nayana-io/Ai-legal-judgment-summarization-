@@ -1,0 +1,91 @@
+# NyayaSaar: PostgreSQL + pgvector, API, ingestion worker and web UI.
+#   docker compose up --build            # http://localhost:3000   (API docs: http://localhost:8000/docs)
+#   docker compose --profile ollama up   # adds a local LLM server (then: docker compose exec ollama ollama pull llama3.1:8b)
+# Settings are read from .env (see .env.example); every variable has a safe default.
+
+x-backend-env: &backend-env
+  DATABASE_URL: postgresql+psycopg://nyayasaar:nyayasaar@db:5432/nyayasaar
+  VECTOR_BACKEND: pgvector
+  INGEST_MODE: worker
+  AUTO_CREATE_TABLES: "false"
+  DATA_DIR: /var/nyayasaar
+  EMBEDDING_BACKEND: ${EMBEDDING_BACKEND:-auto}
+  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-intfloat/multilingual-e5-base}
+  RERANKER_MODEL: ${RERANKER_MODEL:-}
+  LLM_PROVIDER: ${LLM_PROVIDER:-none}
+  LLM_MODEL: ${LLM_MODEL:-}
+  LLM_API_KEY: ${LLM_API_KEY:-}
+  LLM_BASE_URL: ${LLM_BASE_URL:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  TRANSLATION_BACKEND: ${TRANSLATION_BACKEND:-auto}
+  OCR_LANG: ${OCR_LANG:-eng}
+  PREDICTOR_ENABLED: ${PREDICTOR_ENABLED:-false}
+  PREDICTOR_MODEL_PATH: ${PREDICTOR_MODEL_PATH:-}
+  HALLUCINATION_NLI_MODEL: ${HALLUCINATION_NLI_MODEL:-}
+  BERTSCORE_MODEL: ${BERTSCORE_MODEL:-distilbert-base-uncased}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: nyayasaar
+      POSTGRES_PASSWORD: nyayasaar
+      POSTGRES_DB: nyayasaar
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nyayasaar -d nyayasaar"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      args:
+        INSTALL_ML: ${INSTALL_ML:-true}
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    environment: *backend-env
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/data:ro            # sample judgments and evaluation files
+      - appdata:/var/nyayasaar     # uploads, reports
+      - hfcache:/root/.cache/huggingface
+
+  worker:
+    build:
+      context: ./backend
+      args:
+        INSTALL_ML: ${INSTALL_ML:-true}
+    command: python -m app.worker
+    environment: *backend-env
+    depends_on:
+      db: { condition: service_healthy }
+      api: { condition: service_started }
+    volumes:
+      - ./data:/data:ro
+      - appdata:/var/nyayasaar
+      - hfcache:/root/.cache/huggingface
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:8000}
+    depends_on: [api]
+    ports: ["3000:3000"]
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    volumes: [ollama:/root/.ollama]
+    ports: ["11434:11434"]
+
+volumes:
+  pgdata:
+  appdata:
+  hfcache:
+  ollama:

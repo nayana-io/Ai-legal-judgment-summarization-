@@ -1,0 +1,49 @@
+[SYNTHETIC SAMPLE FOR SOFTWARE TESTING - NOT A REAL JUDGMENT]
+
+IN THE HIGH COURT OF KARNATAKA AT BENGALURU
+
+DATED THIS THE 20TH DAY OF JANUARY, 2020
+
+BEFORE
+
+THE HON'BLE MR. JUSTICE S. R. HEGDE
+
+CRIMINAL APPEAL NO. 9295 OF 2019
+
+BETWEEN:
+
+ARJUN MENON ... APPELLANT/PETITIONER
+AND
+M/S NANDI HARDWARE MART ... RESPONDENT
+
+JUDGMENT
+
+FACTS
+
+1. The complainant, M/s Nandi Hardware Mart, a trading firm at Belagavi, supplied goods and advanced Rs. 8,80,000 to the accused, Arjun Menon, on 5th January, 2017.
+
+2. In discharge of the liability the accused issued cheque No. 202506 dated 4th February, 2017 for Rs. 8,80,000 drawn on State Bank of India. When presented on 21st March, 2017, the cheque was returned unpaid with the endorsement 'funds insufficient'.
+
+3. The complainant issued a statutory notice dated 10th April, 2017 demanding payment within fifteen days. The accused did not pay, and the complainant filed a complaint under Section 138 of the Negotiable Instruments Act, 1881 before the Judicial Magistrate at Belagavi. The trial court convicted the accused, who has filed this appeal.
+
+ISSUES
+
+4. Whether the ingredients of the offence under Section 138 of the Negotiable Instruments Act, 1881 are made out, and whether the accused has rebutted the presumption under Section 139?
+
+SUBMISSIONS
+
+5. Learned counsel for the appellant submitted that the cheque was given as security and that the statutory notice was not validly served. It was argued that no legally enforceable debt existed.
+
+6. Learned counsel for the respondent submitted that the signature on the cheque is admitted, that the notice was sent to the correct address, and that the presumption under Section 139 has not been rebutted.
+
+ANALYSIS
+
+7. The statutory notice must be issued within thirty days of the receipt of information about the dishonour of the cheque. The ingredients of the offence were discussed in Kusum Ingots & Alloys Ltd. v. Pennar Peterson Securities Ltd., (2000) 2 SCC 745.
+
+8. In this case the cheque was returned on 21st March, 2017 but the notice is dated 22nd May, 2017, which is beyond the period allowed by Section 138 of the Negotiable Instruments Act, 1881.
+
+9. Since the statutory notice is not within time, the complaint was not maintainable and the conviction cannot be sustained.
+
+ORDER
+
+10. In the result, the appeal is allowed. The judgment of conviction and sentence passed by the trial court is set aside and the accused is acquitted. The fine amount, if deposited, shall be refunded.
